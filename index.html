@@ -175,10 +175,9 @@
         <input type="password" id="resetConfirmPass" placeholder="Re-enter 8-digit password" maxlength="8">
         <button type="button" class="eye-toggle" onclick="togglePassword('resetConfirmPass', this)">👁️</button>
       </div>
+      <button class="btn btn-primary" onclick="submitRegistration()">✅ Submit Registration</button>
+
       
-      <button class="btn btn-primary" onclick="submitPasswordReset()">📤 Submit Request</button>
-      
-      <div class="links-row">
         <a href="#" onclick="showPage('loginPage'); return false;">← Back to Sign In</a>
       </div>
     </div>
@@ -186,7 +185,7 @@
 </div>
 
 <!-- ============================================== -->
-<!-- 🆕 REGISTER PAGE — WITH EYE 👁️ TOGGLE -->
+<!-- 🆕 REGISTER PAGE — FULLY WORKING WITH 🌍 COUNTRY/STATE/CITY -->
 <!-- ============================================== -->
 <div id="registerPage" class="page">
   <div class="form-container">
@@ -204,78 +203,78 @@
       
       <label>Phone Number</label>
       <input type="tel" id="regPhone" placeholder="+1 (XXX) XXX-XXXX">
-    
-    <label>🌍 Country</label>
-<select id="regCountry" onchange="loadStates()">
-  <option value="">-- Select Your Country --</option>
-  <option value="Afghanistan">Afghanistan 🇦🇫</option>
-  <option value="Albania">Albania 🇦🇱</option>
-  <option value="Algeria">Algeria 🇩🇿</option>
-  <option value="Argentina">Argentina 🇦🇷</option>
-  <option value="Australia">Australia 🇦🇺</option>
-  <option value="Austria">Austria 🇦🇹</option>
-  <option value="Bangladesh">Bangladesh 🇧🇩</option>
-  <option value="Belgium">Belgium 🇧🇪</option>
-  <option value="Brazil">Brazil 🇧🇷</option>
-  <option value="Canada">Canada 🇨🇦</option>
-  <option value="China">China 🇨🇳</option>
-  <option value="Colombia">Colombia 🇨🇴</option>
-  <option value="Denmark">Denmark 🇩🇰</option>
-  <option value="Egypt">Egypt 🇪🇬</option>
-  <option value="Ethiopia">Ethiopia 🇪🇹</option>
-  <option value="Finland">Finland 🇫🇮</option>
-  <option value="France">France 🇫🇷</option>
-  <option value="Germany">Germany 🇩🇪</option>
-  <option value="Ghana">Ghana 🇬🇭</option>
-  <option value="Greece">Greece 🇬🇷</option>
-  <option value="India">India 🇮🇳</option>
-  <option value="Indonesia">Indonesia 🇮🇩</option>
-  <option value="Ireland">Ireland 🇮🇪</option>
-  <option value="Israel">Israel 🇮🇱</option>
-  <option value="Italy">Italy 🇮🇹</option>
-  <option value="Japan">Japan 🇯🇵</option>
-  <option value="Kenya">Kenya 🇰🇪</option>
-  <option value="Malaysia">Malaysia 🇲🇾</option>
-  <option value="Mexico">Mexico 🇲🇽</option>
-  <option value="Morocco">Morocco 🇲🇦</option>
-  <option value="Netherlands">Netherlands 🇳🇱</option>
-  <option value="New Zealand">New Zealand 🇳🇿</option>
-  <option value="Nigeria">Nigeria 🇳🇬</option>
-  <option value="Norway">Norway 🇳🇴</option>
-  <option value="Pakistan">Pakistan 🇵🇰</option>
-  <option value="Philippines">Philippines 🇵🇭</option>
-  <option value="Poland">Poland 🇵🇱</option>
-  <option value="Portugal">Portugal 🇵🇹</option>
-  <option value="Russia">Russia 🇷🇺</option>
-  <option value="Saudi Arabia">Saudi Arabia 🇸🇦</option>
-  <option value="Singapore">Singapore 🇸🇬</option>
-  <option value="South Africa">South Africa 🇿🇦</option>
-  <option value="South Korea">South Korea 🇰🇷</option>
-  <option value="Spain">Spain 🇪🇸</option>
-  <option value="Sweden">Sweden 🇸🇪</option>
-  <option value="Switzerland">Switzerland 🇨🇭</option>
-  <option value="Thailand">Thailand 🇹🇭</option>
-  <option value="Turkey">Turkey 🇹🇷</option>
-  <option value="Uganda">Uganda 🇺🇬</option>
-  <option value="Ukraine">Ukraine 🇺🇦</option>
-  <option value="United Arab Emirates">United Arab Emirates 🇦🇪</option>
-  <option value="United Kingdom">United Kingdom 🇬🇧</option>
-  <option value="United States">United States 🇺🇸</option>
-  <option value="Vietnam">Vietnam 🇻🇳</option>
-  <option value="Zambia">Zambia 🇿🇲</option>
-  <option value="Zimbabwe">Zimbabwe 🇿🇼</option>
-</select>
-
-<label>📍 State / Province / Region</label>
-<select id="regState" onchange="loadCities()">
-  <option value="">-- Select Country First --</option>
-</select>
-
-<label>🏙️ City / Town</label>
-<select id="regCity">
-  <option value="">-- Select State First --</option>
-</select>
-
+      
+      <!-- 🌍 COUNTRY → STATE → CITY SELECTOR -->
+      <label>🌍 Country</label>
+      <select id="regCountry" onchange="loadStates()">
+        <option value="">-- Select Your Country --</option>
+        <option value="Afghanistan">Afghanistan 🇦🇫</option>
+        <option value="Albania">Albania 🇦🇱</option>
+        <option value="Algeria">Algeria 🇩🇿</option>
+        <option value="Argentina">Argentina 🇦🇷</option>
+        <option value="Australia">Australia 🇦🇺</option>
+        <option value="Austria">Austria 🇦🇹</option>
+        <option value="Bangladesh">Bangladesh 🇧🇩</option>
+        <option value="Belgium">Belgium 🇧🇪</option>
+        <option value="Brazil">Brazil 🇧🇷</option>
+        <option value="Canada">Canada 🇨🇦</option>
+        <option value="China">China 🇨🇳</option>
+        <option value="Colombia">Colombia 🇨🇴</option>
+        <option value="Denmark">Denmark 🇩🇰</option>
+        <option value="Egypt">Egypt 🇪🇬</option>
+        <option value="Ethiopia">Ethiopia 🇪🇹</option>
+        <option value="Finland">Finland 🇫🇮</option>
+        <option value="France">France 🇫🇷</option>
+        <option value="Germany">Germany 🇩🇪</option>
+        <option value="Ghana">Ghana 🇬🇭</option>
+        <option value="Greece">Greece 🇬🇷</option>
+        <option value="India">India 🇮🇳</option>
+        <option value="Indonesia">Indonesia 🇮🇩</option>
+        <option value="Ireland">Ireland 🇮🇪</option>
+        <option value="Israel">Israel 🇮🇱</option>
+        <option value="Italy">Italy 🇮🇹</option>
+        <option value="Japan">Japan 🇯🇵</option>
+        <option value="Kenya">Kenya 🇰🇪</option>
+        <option value="Malaysia">Malaysia 🇲🇾</option>
+        <option value="Mexico">Mexico 🇲🇽</option>
+        <option value="Morocco">Morocco 🇲🇦</option>
+        <option value="Netherlands">Netherlands 🇳🇱</option>
+        <option value="New Zealand">New Zealand 🇳🇿</option>
+        <option value="Nigeria">Nigeria 🇳🇬</option>
+        <option value="Norway">Norway 🇳🇴</option>
+        <option value="Pakistan">Pakistan 🇵🇰</option>
+        <option value="Philippines">Philippines 🇵🇭</option>
+        <option value="Poland">Poland 🇵🇱</option>
+        <option value="Portugal">Portugal 🇵🇹</option>
+        <option value="Russia">Russia 🇷🇺</option>
+        <option value="Saudi Arabia">Saudi Arabia 🇸🇦</option>
+        <option value="Singapore">Singapore 🇸🇬</option>
+        <option value="South Africa">South Africa 🇿🇦</option>
+        <option value="South Korea">South Korea 🇰🇷</option>
+        <option value="Spain">Spain 🇪🇸</option>
+        <option value="Sweden">Sweden 🇸🇪</option>
+        <option value="Switzerland">Switzerland 🇨🇭</option>
+        <option value="Thailand">Thailand 🇹🇭</option>
+        <option value="Turkey">Turkey 🇹🇷</option>
+        <option value="Uganda">Uganda 🇺🇬</option>
+        <option value="Ukraine">Ukraine 🇺🇦</option>
+        <option value="United Arab Emirates">United Arab Emirates 🇦🇪</option>
+        <option value="United Kingdom">United Kingdom 🇬🇧</option>
+        <option value="United States">United States 🇺🇸</option>
+        <option value="Vietnam">Vietnam 🇻🇳</option>
+        <option value="Zambia">Zambia 🇿🇲</option>
+        <option value="Zimbabwe">Zimbabwe 🇿🇼</option>
+      </select>
+      
+      <label>📍 State / Province / Region</label>
+      <select id="regState" onchange="loadCities()">
+        <option value="">-- Select Country First --</option>
+      </select>
+      
+      <label>🏙️ City / Town</label>
+      <select id="regCity">
+        <option value="">-- Select State First --</option>
+      </select>
       
       <label>Password (Min 6 characters)</label>
       <div class="password-wrapper">
@@ -307,6 +306,7 @@
       <label>Upload ID Back (Clear photo only)</label>
       <input type="file" id="idBack" accept="image/*">
       
+      <!-- ✅ THIS BUTTON MUST HAVE onclick="submitRegistration()" -->
       <button class="btn btn-primary" onclick="submitRegistration()">✅ Submit Registration</button>
       
       <div class="links-row">
@@ -315,6 +315,7 @@
     </div>
   </div>
 </div>
+
 
 <!-- ============================================== -->
 <!-- 📊 DASHBOARD PAGE -->
@@ -444,7 +445,7 @@ async function login() {
 // ==============================================
 // 🆕 REGISTER — SEND TO ADMIN + RING ALERT
 // ==============================================
-async function submitRegistration() {
+async function submitRegistration(){
   const fullName = document.getElementById("regFullName").value.trim();
   const email = document.getElementById("regEmail").value.trim();
   const phone = document.getElementById("regPhone").value.trim();
