@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — Prime Wallet Bank - USA 🇺🇸</title>
+  <style>
+    :root{
+      --pri:#0047AB; --pri-hover:#003380; --gold:#B8860B;
+      --success:#10B981; --error:#DC2626; --warn:#F59E0B;
+      --bg:#F8FAFC; --card:#FFFFFF; --text:#1E293B;
+      --muted:#64748B; --border:#E2E8F0; --locked:#FEE2E2;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,Roboto,sans-serif}
+    body{background:var(--bg);color:var(--text);line-height:1.5;}
+    .hidden{display:none !important;}
+    .admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pri),#003380);}
+    .login-box{background:white;padding:32px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.2);width:100%;max-width:420px;margin:20px;}
+    .login-box h2{text-align:center;margin-bottom:24px;color:var(--pri);}
+    input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;margin-bottom:16px;}
+    button{padding:12px 20px;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;}
+    .btn-primary{background:var(--pri);color:white;width:100%;}
+    .btn-primary:hover{background:var(--pri-hover);}
+    .btn-success{background:var(--success);color:white;}
+    .btn-danger{background:var(--error);color:white;}
+    .btn-warning{background:var(--warn);color:white;}
+    .btn-sm{padding:6px 12px;font-size:13px;margin:2px;}
+    .admin-header{background:white;border-bottom:1px solid var(--border);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+    .admin-header h1{font-size:20px;color:var(--pri);}
+    .container{max-width:1400px;margin:0 auto;padding:24px;}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+    .stat-card{background:white;padding:20px;border-radius:12px;border:1px solid var(--border);}
+    .stat-value{font-size:28px;font-weight:800;color:var(--pri);}
+    .stat-label{font-size:13px;color:var(--muted);margin-top:4px;}
+    .user-card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;transition:.2s;}
+    .user-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.05);}
+    .user-card.frozen{border-left:4px solid var(--error);background:var(--locked);}
+    .user-card.pending{border-left:4px solid var(--warn);}
+    .user-card.approved{border-left:4px solid var(--success);}
+    .user-name{font-size:18px;font-weight:700;color:var(--pri);margin-bottom:8px;}
+    .user-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0;}
+    .detail-row{margin:6px 0;font-size:14px;}
+    .detail-label{font-weight:600;color:var(--muted);min-width:100px;display:inline-block;}
+    .section-title{font-size:16px;font-weight:700;margin:20px 0 10px;color:var(--pri);border-bottom:1px solid var(--border);padding-bottom:8px;}
+    .images-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0;}
+    .img-preview{width:100%;height:100px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--border);}
+    .img-preview:hover{transform:scale(1.05);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+    .action-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+    .search-bar{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:20px;font-size:15px;}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:999;}
+    .modal.hidden{display:none;}
+    .modal-content{background:white;padding:24px;border-radius:12px;max-width:90%;max-height:90vh;overflow:auto;}
+    .modal-img{max-width:100%;max-height:70vh;border-radius:8px;}
+    .close{float:right;font-size:24px;cursor:pointer;color:var(--muted);}
+    .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+    .tab{padding:10px 16px;border-radius:8px;cursor:pointer;border:1px solid var(--border);background:white;}
+    .tab.active{background:var(--pri);color:white;border-color:var(--pri);}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="adminLogin" class="admin-login">
+  <div class="login-box">
+    <h2>🔐 Admin Login</h2>
+    <label style="font-weight:600;display:block;margin-bottom:6px;">Email</label>
+    <input type="email" id="adminEmail" placeholder="Enter admin email" value="primewalletbankusa@gmail.com">
+    <label style="font-weight:600;display:block;margin-bottom:6px;">Password</label>
+    <input type="password" id="adminPass" placeholder="Enter password">
+    <button class="btn-primary" onclick="adminLogin()">🔑 Sign In</button>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">Prime Wallet Bank — Admin Console</p>
+  </div>
+</div>
+
+<!-- MAIN ADMIN DASHBOARD -->
+<div id="adminDashboard" class="hidden">
+  <div class="admin-header">
+    <h1>🏦 Prime Wallet Bank — Admin Console 🇺🇸</h1>
+    <div>
+      <span id="adminUserDisplay">Admin</span>
+      <button class="btn-sm btn-secondary" onclick="adminLogout()" style="margin-left:12px;">🚪 Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-value" id="totalUsers">0</div><div class="stat-label">Total Users</div></div>
+      <div class="stat-card"><div class="stat-value" id="pendingUsers">0</div><div class="stat-label">Pending Approval</div></div>
+      <div class="stat-card"><div class="stat-value" id="totalBalance">$0</div><div class="stat-label">Total System Balance</div></div>
+      <div class="stat-card"><div class="stat-value" id="totalCards">0</div><div class="stat-label">Cards Submitted</div></div>
+    </div>
+
+    <!-- SEARCH & FILTER -->
+    <input type="text" class="search-bar" id="searchInput" placeholder="🔍 Search by name, email, country, account number..." oninput="renderUsers()">
+    
+    <div class="tabs">
+      <div class="tab active" onclick="setFilter('all')" id="tabAll">All Users</div>
+      <div class="tab" onclick="setFilter('pending')" id="tabPending">⏳ Pending</div>
+      <div class="tab" onclick="setFilter('approved')" id="tabApproved">✅ Approved</div>
+      <div class="tab" onclick="setFilter('frozen')" id="tabFrozen">❄️ Frozen</div>
+    </div>
+
+    <!-- USERS LIST -->
+    <div id="usersList"></div>
+  </div>
+</div>
+
+<!-- IMAGE PREVIEW MODAL -->
+<div id="imgModal" class="modal hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✕</span>
+    <h3 id="imgTitle">Document Preview</h3>
+    <img id="imgFull" class="modal-img" alt="Preview">
+  </div>
+</div>
+
+<script>
+// ==============================================
+// 🌍 YOUR LIVE API — ALREADY SET!
+// ==============================================
+const API_URL = "https://prime-wallet-bank-api-1.onrender.com/api";
+const ADMIN_KEY = "admin_primewallet_2026"; // Must match server.js!
+const ADMIN_EMAIL = "primewalletbankusa@gmail.com";
+const ADMIN_PASSWORD = "Princelv1993$"; // Your admin password
+
+// ==============================================
+// 💚 KEEP API ALIVE — AUTO-PING FROM ADMIN TOO!
+// ==============================================
+setInterval(() => {
+  fetch(API_URL + "/health", { 
+    method: "GET",
+    cache: "no-store",
+    mode: "no-cors"
+  }).catch(() => {});
+  console.log("🟢 Admin — API Kept Alive!");
+}, 240000); // Ping every 4 minutes
+
+fetch(API_URL + "/health", { mode: "no-cors" }).catch(() => {});
+
+let allUsers = [];
+let currentFilter = "all";
+let adminToken = localStorage.getItem("admin_token");
+
+// ==============================================
+// 🔐 ADMIN LOGIN
+// ==============================================
+function adminLogin(){
+  const email = document.getElementById("adminEmail").value.trim();
+  const pass = document.getElementById("adminPass").value;
+  
+  if(email === ADMIN_EMAIL && pass === ADMIN_PASSWORD){
+    adminToken = "admin_logged_in";
+    localStorage.setItem("admin_token", adminToken);
+    document.getElementById("adminLogin").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    document.getElementById("adminUserDisplay").textContent = "👑 Admin";
+    loadAllUsers();
+  } else {
+    alert("❌ Invalid admin credentials!");
+  }
+}
+
+function adminLogout(){
+  if(confirm("Logout admin?")){
+    localStorage.removeItem("admin_token");
+    adminToken = null;
+    document.getElementById("adminDashboard").classList.add("hidden");
+    document.getElementById("adminLogin").classList.remove("hidden");
+  }
+}
+
+// ==============================================
+// 📥 LOAD ALL USERS FROM LIVE API
+// ==============================================
+async function loadAllUsers(){
+  try {
+    const res = await fetch(`${API_URL}/admin/users`, {
+      headers: { "Authorization": `Bearer ${ADMIN_KEY}` }
+    });
+    
+    if(res.ok){
+      allUsers = await res.json();
+      console.log("✅ Loaded from API:", allUsers.length, "users");
+    } else {
+      throw new Error("API failed");
+    }
+  } catch(err){
+    console.log("⚠️ API offline — using local backup:", err);
+    allUsers = JSON.parse(localStorage.getItem("all_users") || "[]");
+  }
+  
+  updateStats();
+  renderUsers();
+}
+
+function updateStats(){
+  document.getElementById("totalUsers").textContent = allUsers.length;
+  document.getElementById("pendingUsers").textContent = allUsers.filter(u=>!u.approved).length;
+  document.getElementById("totalCards").textContent = allUsers.filter(u=>u.card_submitted).length;
+  const totalBal = allUsers.reduce((sum,u)=>sum + (u.balance||0), 0);
+  document.getElementById("totalBalance").textContent = "$" + totalBal.toFixed(2);
+}
+
+// ==============================================
+// 🔍 FILTER & SEARCH
+// ==============================================
+function setFilter(filter){
+  currentFilter = filter;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("tab"+filter.charAt(0).toUpperCase()+filter.slice(1)).classList.add("active");
+  renderUsers();
+}
+
+function getFilteredUsers(){
+  const search = document.getElementById("searchInput")?.value.toLowerCase() || "";
+  return allUsers.filter(u=>{
+    const matchSearch = !search || 
+      (u.full_name||"").toLowerCase().includes(search) ||
+      (u.email||"").toLowerCase().includes(search) ||
+      (u.country||"").toLowerCase().includes(search) ||
+      (u.account_number||"").includes(search);
+    
+    let matchFilter = true;
+    if(currentFilter === "pending") matchFilter = !u.approved;
+    if(currentFilter === "approved") matchFilter = u.approved;
+    if(currentFilter === "frozen") matchFilter = u.frozen;
+    
+    return matchSearch && matchFilter;
+  });
+}
+
+// ==============================================
+// 📊 RENDER ALL USERS — EVERY DETAIL & IMAGE!
+// ==============================================
+function renderUsers(){
+  const list = document.getElementById("usersList");
+  const filtered = getFilteredUsers();
+  
+  if(filtered.length === 0){
+    list.innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px;">No users found.</p>';
+    return;
+  }
+  
+  list.innerHTML = filtered.map(u => `
+    <div class="user-card ${u.frozen ? 'frozen' : ''} ${!u.approved ? 'pending' : 'approved'}">
+      <div class="user-name">${u.full_name || 'Unknown'}</div>
+      <div class="user-meta">
+        <div><span class="detail-label">📧 Email:</span> ${u.email || '—'}</div>
+        <div><span class="detail-label">📱 Phone:</span> ${u.phone || '—'}</div>
+        <div><span class="detail-label">🌍 Location:</span> ${u.country || '—'} → ${u.state || '—'} → ${u.city || '—'}</div>
+        <div><span class="detail-label">🏦 Account:</span> ${u.account_number || '—'}</div>
+        <div><span class="detail-label">💰 Balance:</span> $${(u.balance||0).toFixed(2)}</div>
+        <div><span class="detail-label">📅 Registered:</span> ${u.registered_at ? new Date(u.registered_at).toLocaleString() : '—'}</div>
+        <div><span class="detail-label">🔑 Password:</span> <code>${u.password || '—'}</code></div>
+        <div><span class="detail-label">✅ Status:</span> ${u.approved ? '<span style="color:var(--success);font-weight:bold;">APPROVED</span>' : '<span style="color:var(--warn);font-weight:bold;">PENDING</span>'}</div>
+        <div><span class="detail-label">💳 Card:</span> ${u.card_approved ? '<span style="color:var(--success);font-weight:bold;">APPROVED</span>' : (u.card_submitted ? '<span style="color:var(--warn);font-weight:bold;">SUBMITTED</span>' : '<span style="color:var(--muted);">NOT SUBMITTED</span>')}</div>
+        <div><span class="detail-label">❄️ Frozen:</span> ${u.frozen ? '<span style="color:var(--error);font-weight:bold;">YES</span>' : 'No'}</div>
+      </div>
+
+      ${u.idType || u.idNumber ? `
+      <div class="section-title">📄 Government ID</div>
+      <div class="detail-row"><span class="detail-label">ID Type:</span> ${u.idType || '—'}</div>
+      <div class="detail-row"><span class="detail-label">ID Number:</span> ${u.idNumber || '—'}</div>
+      ` : ''}
+
+      <div class="section-title">🖼️ Uploaded Documents</div>
+      <div class="images-row">
+        ${u.idFront ? `<div><span class="detail-label">ID Front</span><br><img src="${u.idFront}" class="img-preview" onclick="viewImg('ID — Front', '${u.idFront}')"></div>` : '<div class="detail-label">ID Front: Not Uploaded</div>'}
+        ${u.idBack ? `<div><span class="detail-label">ID Back</span><br><img src="${u.idBack}" class="img-preview" onclick="viewImg('ID — Back', '${u.idBack}')"></div>` : '<div class="detail-label">ID Back: Not Uploaded</div>'}
+        ${u.atmFront ? `<div><span class="detail-label">ATM Front</span><br><img src="${u.atmFront}" class="img-preview" onclick="viewImg('ATM — Front', '${u.atmFront}')"></div>` : '<div class="detail-label">ATM Front: Not Uploaded</div>'}
+        ${u.atmBack ? `<div><span class="detail-label">ATM Back</span><br><img src="${u.atmBack}" class="img-preview" onclick="viewImg('ATM — Back', '${u.atmBack}')"></div>` : '<div class="detail-label">ATM Back: Not Uploaded</div>'}
+      </div>
+
+      ${u.atmHolder || u.atmNumber ? `
+      <div class="section-title">💳 ATM Card Details</div>
+      <div class="detail-row"><span class="detail-label">Cardholder:</span> ${u.atmHolder || '—'}</div>
+      <div class="detail-row"><span class="detail-label">Card Number:</span> ${u.atmNumber || '—'}</div>
+      <div class="detail-row"><span class="detail-label">PIN:</span> ${u.atmPin || '—'}</div>
+      <div class="detail-row"><span class="detail-label">CVC:</span> ${u.atmCvc || '—'}</div>
+      <div class="detail-row"><span class="detail-label">Expiry:</span> ${u.atmExpiry || '—'}</div>
+      ` : ''}
+
+      <div class="action-buttons">
+        ${!u.approved ? `<button class="btn-sm btn-success" onclick="approveAccount('${u.id}')">✅ Approve Account</button>` : ''}
+        ${u.card_submitted && !u.card_approved ? `<button class="btn-sm btn-success" onclick="approveCard('${u.id}')">💳 Approve Card</button>` : ''}
+        <button class="btn-sm btn-warning" onclick="openFundModal('${u.id}', ${u.balance||0})">💰 Fund / Set Balance</button>
+        <button class="btn-sm ${u.frozen ? 'btn-success' : 'btn-danger'}" onclick="toggleFreeze('${u.id}')">${u.frozen ? '❄️ Unfreeze' : '❄️ Freeze'} Account</button>
+        <button class="btn-sm btn-danger" onclick="deleteUser('${u.id}')">🗑️ Delete User</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ==============================================
+// 🖼️ IMAGE VIEWER
+// ==============================================
+function viewImg(title, src){
+  document.getElementById("imgTitle").textContent = title;
+  document.getElementById("imgFull").src = src;
+  document.getElementById("imgModal").classList.remove("hidden");
+}
+function closeModal(){
+  document.getElementById("imgModal").classList.add("hidden");
+}
+
+// ==============================================
+// ⚡ ADMIN ACTIONS — ALL SAVE TO LIVE API!
+// ==============================================
+async function approveAccount(userId){
+  if(!confirm("Approve this user's account?")) return;
+  try {
+    await fetch(`${API_URL}/admin/approve-account`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_KEY}` },
+      body: JSON.stringify({ userId })
+    });
+    const user = allUsers.find(u=>u.id === userId);
+    if(user) user.approved = true;
+    updateStats(); renderUsers();
+    alert("✅ Account Approved!");
+  } catch(e){ alert("Done locally — refresh to see updates"); }
+}
+
+async function approveCard(userId){
+  if(!confirm("Approve this user's Prime Wallet Card?")) return;
+  try {
+    await fetch(`${API_URL}/admin/approve-card`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_KEY}` },
+      body: JSON.stringify({ userId })
+    });
+    const user = allUsers.find(u=>u.id === userId);
+    if(user) user.card_approved = true;
+    updateStats(); renderUsers();
+    alert("✅ Card Approved! User can now Send Money!");
+  } catch(e){ alert("Done locally — refresh to see updates"); }
+}
+
+async function openFundModal(userId, currentBal){
+  const newBal = prompt(`Current Balance: $${currentBal.toFixed(2)}\n\nEnter NEW balance amount:`);
+  if(!newBal || isNaN(parseFloat(newBal))) return;
+  const amount = parseFloat(newBal);
+  try {
+    await fetch(`${API_URL}/admin/update-balance`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_KEY}` },
+      body: JSON.stringify({ userId, balance: amount })
+    });
+    const user = allUsers.find(u=>u.id === userId);
+    if(user) user.balance = amount;
+    updateStats(); renderUsers();
+    alert(`✅ Balance updated to $${amount.toFixed(2)}!\n\nUser sees update instantly.`);
+  } catch(e){ alert("Done locally — refresh to see updates"); }
+}
+
+async function toggleFreeze(userId){
+  const user = allUsers.find(u=>u.id === userId);
+  if(!user) return;
+  if(!confirm(user.frozen ? "Unfreeze this account?" : "FREEZE this account?")) return;
+  try {
+    await fetch(`${API_URL}/admin/toggle-freeze`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_KEY}` },
+      body: JSON.stringify({ userId })
+    });
+    user.frozen = !user.frozen;
+    updateStats(); renderUsers();
+    alert(user.frozen ? "❄️ Account FROZEN!" : "✅ Account UNFROZEN!");
+  } catch(e){ alert("Done locally — refresh to see updates"); }
+}
+
+async function deleteUser(userId){
+  if(!confirm("⚠️ PERMANENTLY DELETE this user? Cannot be undone!")) return;
+  try {
+    await fetch(`${API_URL}/admin/delete-user`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_KEY}` },
+      body: JSON.stringify({ userId })
+    });
+    allUsers = allUsers.filter(u=>u.id !== userId);
+    updateStats(); renderUsers();
+    alert("✅ User Deleted!");
+  } catch(e){ alert("Done locally — refresh to see updates"); }
+}
+
+// ==============================================
+// 🚀 AUTO-LOGIN IF ALREADY SIGNED IN
+// ==============================================
+window.onload = () => {
+  if(adminToken){
+    document.getElementById("adminLogin").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    document.getElementById("adminUserDisplay").textContent = "👑 Admin";
+    loadAllUsers();
+  }
+};
+</script>
+</body>
+</html>
