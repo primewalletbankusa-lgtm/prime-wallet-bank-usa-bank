@@ -204,21 +204,78 @@
       
       <label>Phone Number</label>
       <input type="tel" id="regPhone" placeholder="+1 (XXX) XXX-XXXX">
-      
-      <label>Country</label>
-      <select id="regCountry" onchange="loadStates()">
-        <option value="">-- Select Country --</option>
-      </select>
-      
-      <label>State / Province / Region</label>
-      <select id="regState" onchange="loadCities()">
-        <option value="">-- Select State First --</option>
-      </select>
-      
-      <label>City / Town</label>
-      <select id="regCity">
-        <option value="">-- Select City First --</option>
-      </select>
+    
+    <label>🌍 Country</label>
+<select id="regCountry" onchange="loadStates()">
+  <option value="">-- Select Your Country --</option>
+  <option value="Afghanistan">Afghanistan 🇦🇫</option>
+  <option value="Albania">Albania 🇦🇱</option>
+  <option value="Algeria">Algeria 🇩🇿</option>
+  <option value="Argentina">Argentina 🇦🇷</option>
+  <option value="Australia">Australia 🇦🇺</option>
+  <option value="Austria">Austria 🇦🇹</option>
+  <option value="Bangladesh">Bangladesh 🇧🇩</option>
+  <option value="Belgium">Belgium 🇧🇪</option>
+  <option value="Brazil">Brazil 🇧🇷</option>
+  <option value="Canada">Canada 🇨🇦</option>
+  <option value="China">China 🇨🇳</option>
+  <option value="Colombia">Colombia 🇨🇴</option>
+  <option value="Denmark">Denmark 🇩🇰</option>
+  <option value="Egypt">Egypt 🇪🇬</option>
+  <option value="Ethiopia">Ethiopia 🇪🇹</option>
+  <option value="Finland">Finland 🇫🇮</option>
+  <option value="France">France 🇫🇷</option>
+  <option value="Germany">Germany 🇩🇪</option>
+  <option value="Ghana">Ghana 🇬🇭</option>
+  <option value="Greece">Greece 🇬🇷</option>
+  <option value="India">India 🇮🇳</option>
+  <option value="Indonesia">Indonesia 🇮🇩</option>
+  <option value="Ireland">Ireland 🇮🇪</option>
+  <option value="Israel">Israel 🇮🇱</option>
+  <option value="Italy">Italy 🇮🇹</option>
+  <option value="Japan">Japan 🇯🇵</option>
+  <option value="Kenya">Kenya 🇰🇪</option>
+  <option value="Malaysia">Malaysia 🇲🇾</option>
+  <option value="Mexico">Mexico 🇲🇽</option>
+  <option value="Morocco">Morocco 🇲🇦</option>
+  <option value="Netherlands">Netherlands 🇳🇱</option>
+  <option value="New Zealand">New Zealand 🇳🇿</option>
+  <option value="Nigeria">Nigeria 🇳🇬</option>
+  <option value="Norway">Norway 🇳🇴</option>
+  <option value="Pakistan">Pakistan 🇵🇰</option>
+  <option value="Philippines">Philippines 🇵🇭</option>
+  <option value="Poland">Poland 🇵🇱</option>
+  <option value="Portugal">Portugal 🇵🇹</option>
+  <option value="Russia">Russia 🇷🇺</option>
+  <option value="Saudi Arabia">Saudi Arabia 🇸🇦</option>
+  <option value="Singapore">Singapore 🇸🇬</option>
+  <option value="South Africa">South Africa 🇿🇦</option>
+  <option value="South Korea">South Korea 🇰🇷</option>
+  <option value="Spain">Spain 🇪🇸</option>
+  <option value="Sweden">Sweden 🇸🇪</option>
+  <option value="Switzerland">Switzerland 🇨🇭</option>
+  <option value="Thailand">Thailand 🇹🇭</option>
+  <option value="Turkey">Turkey 🇹🇷</option>
+  <option value="Uganda">Uganda 🇺🇬</option>
+  <option value="Ukraine">Ukraine 🇺🇦</option>
+  <option value="United Arab Emirates">United Arab Emirates 🇦🇪</option>
+  <option value="United Kingdom">United Kingdom 🇬🇧</option>
+  <option value="United States">United States 🇺🇸</option>
+  <option value="Vietnam">Vietnam 🇻🇳</option>
+  <option value="Zambia">Zambia 🇿🇲</option>
+  <option value="Zimbabwe">Zimbabwe 🇿🇼</option>
+</select>
+
+<label>📍 State / Province / Region</label>
+<select id="regState" onchange="loadCities()">
+  <option value="">-- Select Country First --</option>
+</select>
+
+<label>🏙️ City / Town</label>
+<select id="regCity">
+  <option value="">-- Select State First --</option>
+</select>
+
       
       <label>Password (Min 6 characters)</label>
       <div class="password-wrapper">
@@ -492,38 +549,431 @@ async function submitPasswordReset() {
 // 🌍 COUNTRY DATA
 // ==============================================
 const countryStateCity = {
-  "United States": { states: {
-    "California": ["Los Angeles","San Francisco","San Diego"],
-    "Texas": ["Houston","Dallas","Austin"],
-    "New York": ["New York City","Buffalo","Albany"]
-  }},
-  "Nigeria": { states: {
-    "Lagos": ["Lagos Island","Ikeja","Surulere"],
-    "Abuja": ["Wuse","Maitama","Kubwa"]
-  }},
-  "United Kingdom": { states: {
-    "England": ["London","Manchester","Birmingham"],
-    "Scotland": ["Edinburgh","Glasgow"]
-  }}
+  "United States": {
+    states: {
+      "Alabama": ["Birmingham", "Montgomery", "Mobile", "Huntsville", "Tuscaloosa"],
+      "Alaska": ["Anchorage", "Juneau", "Fairbanks", "Wasilla"],
+      "Arizona": ["Phoenix", "Tucson", "Mesa", "Scottsdale", "Chandler"],
+      "California": ["Los Angeles", "San Francisco", "San Diego", "Sacramento", "San Jose", "Fresno", "Long Beach", "Oakland", "Santa Barbara"],
+      "Colorado": ["Denver", "Colorado Springs", "Aurora", "Boulder", "Fort Collins"],
+      "Florida": ["Miami", "Orlando", "Tampa", "Jacksonville", "Fort Lauderdale", "Tallahassee", "West Palm Beach"],
+      "Georgia": ["Atlanta", "Savannah", "Augusta", "Columbus", "Macon"],
+      "Illinois": ["Chicago", "Springfield", "Aurora", "Naperville", "Rockford"],
+      "Louisiana": ["New Orleans", "Baton Rouge", "Shreveport", "Lafayette"],
+      "Massachusetts": ["Boston", "Worcester", "Springfield", "Cambridge"],
+      "Michigan": ["Detroit", "Grand Rapids", "Ann Arbor", "Lansing"],
+      "Minnesota": ["Minneapolis", "Saint Paul", "Duluth", "Rochester"],
+      "Nevada": ["Las Vegas", "Reno", "Henderson", "Carson City"],
+      "New Jersey": ["Newark", "Jersey City", "Paterson", "Elizabeth"],
+      "New York": ["New York City", "Buffalo", "Rochester", "Albany", "Syracuse", "Yonkers"],
+      "North Carolina": ["Charlotte", "Raleigh", "Greensboro", "Durham", "Winston-Salem"],
+      "Ohio": ["Columbus", "Cleveland", "Cincinnati", "Toledo", "Akron"],
+      "Oklahoma": ["Oklahoma City", "Tulsa", "Norman", "Lawton"],
+      "Oregon": ["Portland", "Salem", "Eugene", "Bend"],
+      "Pennsylvania": ["Philadelphia", "Pittsburgh", "Allentown", "Erie", "Harrisburg"],
+      "Texas": ["Houston", "Dallas", "Austin", "San Antonio", "Fort Worth", "El Paso", "Arlington", "Corpus Christi"],
+      "Virginia": ["Virginia Beach", "Richmond", "Norfolk", "Chesapeake", "Alexandria"],
+      "Washington": ["Seattle", "Tacoma", "Spokane", "Vancouver", "Bellevue"]
+    }
+  },
+  "Nigeria": {
+    states: {
+      "Abia": ["Umuahia", "Aba", "Ariam", "Ohafia"],
+      "Abuja FCT": ["Abuja", "Gwarinpa", "Wuse", "Maitama", "Kubwa", "Lugbe"],
+      "Adamawa": ["Yola", "Mubi", "Jimeta"],
+      "Akwa Ibom": ["Uyo", "Port Harcourt border", "Eket", "Ikot Ekpene"],
+      "Anambra": ["Awka", "Onitsha", "Nnewi", "Enugwu Ukwu"],
+      "Bauchi": ["Bauchi", "Katagum", "Misau"],
+      "Bayelsa": ["Yenagoa", "Brass", "Nembe"],
+      "Benue": ["Makurdi", "Gboko", "Katsina-Ala"],
+      "Borno": ["Maiduguri", "Bama", "Dikwa"],
+      "Cross River": ["Calabar", "Ugep", "Ikom"],
+      "Delta": ["Asaba", "Warri", "Effurun", "Sapele", "Ughelli"],
+      "Ebonyi": ["Abakaliki", "Afikpo", "Ikwo"],
+      "Edo": ["Benin City", "Auchi", "Ekpoma", "Uromi"],
+      "Ekiti": ["Ado-Ekiti", "Ikere-Ekiti", "Ikole-Ekiti"],
+      "Enugu": ["Enugu", "Nsukka", "Awgu"],
+      "Gombe": ["Gombe", "Kaltungo", "Billiri"],
+      "Imo": ["Owerri", "Orlu", "Okigwe"],
+      "Jigawa": ["Dutse", "Hadejia", "Kazaure"],
+      "Kaduna": ["Kaduna", "Zaria", "Zonkwa"],
+      "Kano": ["Kano Municipal", "Fagge", "Gwale", "Nasarawa", "Tarauni"],
+      "Katsina": ["Katsina", "Funtua", "Daura"],
+      "Kebbi": ["Birnin Kebbi", "Argungu", "Yauri"],
+      "Kogi": ["Lokoja", "Okene", "Kabba", "Anyigba"],
+      "Kwara": ["Ilorin", "Offa", "Omu-Aran"],
+      "Lagos": ["Lagos Island", "Ikeja", "Surulere", "Alimosho", "Victoria Island", "Lekki", "Ikoyi", "Agege", "Badagry", "Epe"],
+      "Nasarawa": ["Lafia", "Keffi", "Nasarawa"],
+      "Niger": ["Minna", "Bida", "Kontagora"],
+      "Ogun": ["Abeokuta", "Sango Ota", "Ifo", "Ijebu-Ode", "Sagamu"],
+      "Ondo": ["Akure", "Ondo", "Owo", "Ikare"],
+      "Osun": ["Osogbo", "Ile-Ife", "Ilesha", "Ede"],
+      "Oyo": ["Ibadan", "Ogbomoso", "Oyo", "Okeho"],
+      "Plateau": ["Jos", "Bokkos", "Shendam"],
+      "Rivers": ["Port Harcourt", "Obio-Akpor", "Eleme", "Bonny", "Degema"],
+      "Sokoto": ["Sokoto", "Wurno", "Gwadabawa"],
+      "Taraba": ["Jalingo", "Mubi", "Wukari"],
+      "Yobe": ["Damaturu", "Potiskum", "Gashua"],
+      "Zamfara": ["Gusau", "Kaura Namoda", "Talata Mafara"]
+    }
+  },
+  "United Kingdom": {
+    states: {
+      "England": ["London", "Manchester", "Birmingham", "Liverpool", "Leeds", "Sheffield", "Bristol", "Newcastle", "Nottingham", "Cambridge", "Oxford", "Brighton", "Plymouth", "York"],
+      "Scotland": ["Edinburgh", "Glasgow", "Aberdeen", "Dundee", "Inverness", "Stirling"],
+      "Wales": ["Cardiff", "Swansea", "Newport", "Wrexham", "Bangor"],
+      "Northern Ireland": ["Belfast", "Derry", "Lisburn", "Newry"]
+    }
+  },
+  "Canada": {
+    states: {
+      "Ontario": ["Toronto", "Ottawa", "Mississauga", "Hamilton", "London", "Kitchener", "Windsor"],
+      "Quebec": ["Montreal", "Quebec City", "Laval", "Gatineau", "Sherbrooke"],
+      "British Columbia": ["Vancouver", "Victoria", "Surrey", "Burnaby", "Kelowna"],
+      "Alberta": ["Calgary", "Edmonton", "Red Deer", "Lethbridge"],
+      "Manitoba": ["Winnipeg", "Brandon", "Steinbach"],
+      "Saskatchewan": ["Saskatoon", "Regina", "Prince Albert"],
+      "Nova Scotia": ["Halifax", "Dartmouth", "Sydney"],
+      "New Brunswick": ["Fredericton", "Saint John", "Moncton"]
+    }
+  },
+  "Ghana": {
+    states: {
+      "Greater Accra": ["Accra", "Tema", "Ga East", "Ga West", "Nungua"],
+      "Ashanti": ["Kumasi", "Obuasi", "Ejisu", "Bekwai"],
+      "Central": ["Cape Coast", "Elmina", "Winneba"],
+      "Eastern": ["Koforidua", "Nsawam", "Akosombo"],
+      "Western": ["Takoradi", "Sekondi", "Tarkwa"],
+      "Northern": ["Tamale", "Savelugu", "Yendi"],
+      "Volta": ["Ho", "Hohoe", "Denu"],
+      "Brong Ahafo": ["Sunyani", "Techiman", "Berekum"]
+    }
+  },
+  "South Africa": {
+    states: {
+      "Gauteng": ["Johannesburg", "Pretoria", "Soweto", "Centurion", "Krugersdorp"],
+      "Western Cape": ["Cape Town", "Stellenbosch", "Paarl", "George"],
+      "KwaZulu-Natal": ["Durban", "Pietermaritzburg", "Richards Bay"],
+      "Eastern Cape": ["Port Elizabeth", "East London", "Mthatha"],
+      "Free State": ["Bloemfontein", "Welkom", "Kroonstad"],
+      "Limpopo": ["Polokwane", "Thohoyandou", "Tzaneen"],
+      "Mpumalanga": ["Nelspruit", "Witbank", "Secunda"],
+      "North West": ["Rustenburg", "Klerksdorp", "Potchefstroom"],
+      "Northern Cape": ["Kimberley", "Upington", "Springbok"]
+    }
+  },
+  "India": {
+    states: {
+      "Delhi": ["New Delhi", "Delhi", "Dwarka", "Rohini"],
+      "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik"],
+      "Karnataka": ["Bangalore", "Mysore", "Hubli", "Mangalore"],
+      "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Salem"],
+      "Telangana": ["Hyderabad", "Warangal", "Nizamabad"],
+      "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur"],
+      "West Bengal": ["Kolkata", "Howrah", "Durgapur"],
+      "Uttar Pradesh": ["Lucknow", "Kanpur", "Agra", "Varanasi"],
+      "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode"]
+    }
+  },
+  "United Arab Emirates": {
+    states: {
+      "Dubai": ["Dubai", "Deira", "Bur Dubai", "Jumeirah", "Marina"],
+      "Abu Dhabi": ["Abu Dhabi City", "Al Ain", "Baniyas"],
+      "Sharjah": ["Sharjah City", "Al Nahda"],
+      "Ajman": ["Ajman City"],
+      "Ras Al Khaimah": ["Ras Al Khaimah City"]
+    }
+  },
+  "Kenya": {
+    states: {
+      "Nairobi": ["Nairobi", "Westlands", "Karen", "Kibera"],
+      "Mombasa": ["Mombasa Island", "Nyali", "Likoni"],
+      "Kisumu": ["Kisumu", "Kisii", "Kericho"],
+      "Nakuru": ["Nakuru", "Naivasha", "Eldoret"],
+      "Kiambu": ["Kiambu", "Thika", "Ruiru"]
+    }
+  },
+  "Australia": {
+    states: {
+      "New South Wales": ["Sydney", "Newcastle", "Wollongong", "Central Coast"],
+      "Victoria": ["Melbourne", "Geelong", "Ballarat", "Bendigo"],
+      "Queensland": ["Brisbane", "Gold Coast", "Cairns", "Townsville"],
+      "Western Australia": ["Perth", "Fremantle", "Bunbury"],
+      "South Australia": ["Adelaide", "Mount Gambier"],
+      "Tasmania": ["Hobart", "Launceston"]
+    }
+  },
+  "Germany": {
+    states: {
+      "Berlin": ["Berlin"],
+      "Bavaria": ["Munich", "Nuremberg", "Augsburg"],
+      "North Rhine-Westphalia": ["Cologne", "Düsseldorf", "Frankfurt", "Dortmund"],
+      "Baden-Württemberg": ["Stuttgart", "Heidelberg"],
+      "Hamburg": ["Hamburg"],
+      "Lower Saxony": ["Hanover", "Braunschweig"]
+    }
+  },
+  "France": {
+    states: {
+      "Île-de-France": ["Paris", "Versailles", "Boulogne-Billancourt"],
+      "Provence-Alpes-Côte d'Azur": ["Marseille", "Nice", "Cannes", "Toulon"],
+      "Auvergne-Rhône-Alpes": ["Lyon", "Grenoble", "Chamonix"],
+      "Hauts-de-France": ["Lille", "Amiens"],
+      "Brittany": ["Rennes", "Brest"],
+      "Nouvelle-Aquitaine": ["Bordeaux", "Poitiers"]
+    }
+  },
+  "Italy": {
+    states: {
+      "Lombardy": ["Milan", "Bergamo", "Brescia"],
+      "Lazio": ["Rome", "Tivoli"],
+      "Campania": ["Naples", "Pompeii", "Salerno"],
+      "Tuscany": ["Florence", "Siena", "Pisa"],
+      "Veneto": ["Venice", "Verona", "Padua"],
+      "Piedmont": ["Turin", "Alba"]
+    }
+  },
+  "Spain": {
+    states: {
+      "Madrid": ["Madrid", "Getafe", "Leganés"],
+      "Catalonia": ["Barcelona", "Girona", "Tarragona"],
+      "Andalusia": ["Seville", "Malaga", "Granada", "Cordoba"],
+      "Valencia": ["Valencia", "Alicante", "Castellón"],
+      "Basque Country": ["Bilbao", "San Sebastián", "Vitoria"],
+      "Canary Islands": ["Las Palmas", "Santa Cruz de Tenerife"]
+    }
+  },
+  "Brazil": {
+    states: {
+      "São Paulo": ["São Paulo", "Campinas", "Santos"],
+      "Rio de Janeiro": ["Rio de Janeiro", "Niterói", "Duque de Caxias"],
+      "Minas Gerais": ["Belo Horizonte", "Uberlândia", "Ouro Preto"],
+      "Bahia": ["Salvador", "Feira de Santana", "Vitória da Conquista"],
+      "Rio Grande do Sul": ["Porto Alegre", "Gramado", "Pelotas"]
+    }
+  },
+  "Mexico": {
+    states: {
+      "Mexico City": ["Mexico City", "Iztapalapa", "Coyoacán"],
+      "Jalisco": ["Guadalajara", "Puerto Vallarta", "Zapopan"],
+      "Nuevo León": ["Monterrey", "San Pedro", "Guadalupe"],
+      "Puebla": ["Puebla", "Cholula", "Tehuacán"],
+      "Quintana Roo": ["Cancún", "Playa del Carmen", "Tulum"]
+    }
+  },
+  "Saudi Arabia": {
+    states: {
+      "Riyadh": ["Riyadh", "Diriyah", "Al Kharj"],
+      "Makkah": ["Mecca", "Jeddah", "Taif"],
+      "Madinah": ["Medina", "Yanbu"],
+      "Eastern Province": ["Dammam", "Khobar", "Dhahran", "Jubail"],
+      "Asir": ["Abha", "Khamis Mushait"]
+    }
+  },
+  "Pakistan": {
+    states: {
+      "Punjab": ["Lahore", "Faisalabad", "Rawalpindi", "Multan", "Gujranwala"],
+      "Sindh": ["Karachi", "Hyderabad", "Sukkur"],
+      "Khyber Pakhtunkhwa": ["Peshawar", "Abbottabad", "Mardan"],
+      "Balochistan": ["Quetta", "Gwadar", "Kalat"],
+      "Islamabad": ["Islamabad", "Rawat"]
+    }
+  },
+  "Bangladesh": {
+    states: {
+      "Dhaka": ["Dhaka", "Gazipur", "Narayanganj", "Savar"],
+      "Chittagong": ["Chittagong", "Cox's Bazar", "Feni"],
+      "Khulna": ["Khulna", "Jessore", "Bagerhat"],
+      "Rajshahi": ["Rajshahi", "Bogra", "Natore"],
+      "Sylhet": ["Sylhet", "Moulvibazar", "Habiganj"]
+    }
+  },
+  "Philippines": {
+    states: {
+      "Metro Manila": ["Manila", "Quezon City", "Makati", "Caloocan"],
+      "Luzon": ["Baguio", "Batangas", "Laguna", "Pampanga"],
+      "Visayas": ["Cebu", "Bohol", "Iloilo", "Dumaguete"],
+      "Mindanao": ["Davao", "Cagayan de Oro", "Zamboanga"]
+    }
+  },
+  "Morocco": {
+    states: {
+      "Casablanca-Settat": ["Casablanca", "Settat", "Mohammedia"],
+      "Marrakech-Safi": ["Marrakech", "Safi", "Essaouira"],
+      "Rabat-Salé-Kénitra": ["Rabat", "Salé", "Kenitra"],
+      "Fès-Meknès": ["Fez", "Meknes", "Taza"],
+      "Tangier-Tetouan-Al Hoceima": ["Tangier", "Tetouan", "Al Hoceima"]
+    }
+  },
+  "Turkey": {
+    states: {
+      "Istanbul": ["Istanbul", "Kadiköy", "Beyoğlu", "Üsküdar"],
+      "Ankara": ["Ankara", "Keçiören", "Çankaya"],
+      "İzmir": ["Izmir", "Konak", "Karşıyaka"],
+      "Antalya": ["Antalya", "Alanya", "Kemer"],
+      "Bursa": ["Bursa", "Nilüfer", "Osmangazi"]
+    }
+  },
+  "Japan": {
+    states: {
+      "Tokyo": ["Tokyo", "Shinjuku", "Shibuya", "Ginza"],
+      "Osaka": ["Osaka", "Umeda", "Namba"],
+      "Kyoto": ["Kyoto", "Fushimi", "Gion"],
+      "Yokohama": ["Yokohama", "Kawasaki"],
+      "Hokkaido": ["Sapporo", "Otaru", "Hakodate"]
+    }
+  },
+  "China": {
+    states: {
+      "Beijing": ["Beijing", "Chaoyang", "Haidian"],
+      "Shanghai": ["Shanghai", "Pudong", "Jing'an"],
+      "Guangdong": ["Guangzhou", "Shenzhen", "Dongguan", "Foshan"],
+      "Zhejiang": ["Hangzhou", "Ningbo", "Wenzhou"],
+      "Jiangsu": ["Nanjing", "Suzhou", "Wuxi"]
+    }
+  },
+  "Russia": {
+    states: {
+      "Moscow": ["Moscow", "Zelenograd", "Troitsk"],
+      "Saint Petersburg": ["Saint Petersburg", "Kronstadt", "Pushkin"],
+      "Moscow Oblast": ["Khimki", "Podolsk", "Balashikha"],
+      "Sverdlovsk": ["Yekaterinburg", "Nizhny Tagil"],
+      "Krasnodar": ["Krasnodar", "Sochi", "Novorossiysk"]
+    }
+  },
+  "Netherlands": {
+    states: {
+      "North Holland": ["Amsterdam", "Haarlem", "Zaanstad"],
+      "South Holland": ["Rotterdam", "The Hague", "Leiden", "Delft"],
+      "Utrecht": ["Utrecht", "Amersfoort"],
+      "North Brabant": ["Eindhoven", "Tilburg", "Breda"]
+    }
+  },
+  "Switzerland": {
+    states: {
+      "Zürich": ["Zurich", "Winterthur"],
+      "Bern": ["Bern", "Thun"],
+      "Geneva": ["Geneva", "Lausanne"],
+      "Basel": ["Basel", "Liestal"]
+    }
+  },
+  "Sweden": {
+    states: {
+      "Stockholm": ["Stockholm", "Solna", "Södertälje"],
+      "Västra Götaland": ["Gothenburg", "Mölndal", "Uddevalla"],
+      "Skåne": ["Malmö", "Lund", "Helsingborg"]
+    }
+  },
+  "Norway": {
+    states: {
+      "Oslo": ["Oslo", "Bærum", "Asker"],
+      "Viken": ["Drammen", "Sarpsborg", "Fredrikstad"],
+      "Hordaland": ["Bergen", "Voss"]
+    }
+  },
+  "Denmark": {
+    states: {
+      "Capital Region": ["Copenhagen", "Frederiksberg", "Helsingør"],
+      "Central Denmark": ["Aarhus", "Randers", "Silkeborg"]
+    }
+  },
+  "Finland": {
+    states: {
+      "Uusimaa": ["Helsinki", "Espoo", "Vantaa"],
+      "Pirkanmaa": ["Tampere", "Nokia"]
+    }
+  },
+  "Poland": {
+    states: {
+      "Masovian": ["Warsaw", "Radom", "Plock"],
+      "Silesian": ["Katowice", "Gliwice", "Zabrze"],
+      "Lesser Poland": ["Kraków", "Tarnów", "Nowy Sącz"]
+    }
+  },
+  "Portugal": {
+    states: {
+      "Lisbon": ["Lisbon", "Sintra", "Cascais"],
+      "Porto": ["Porto", "Vila Nova de Gaia", "Matosinhos"],
+      "Algarve": ["Faro", "Portimão", "Albufeira"]
+    }
+  },
+  "Vietnam": {
+    states: {
+      "Hanoi": ["Hanoi", "Ha Dong", "Long Biên"],
+      "Ho Chi Minh City": ["Ho Chi Minh City", "Thu Duc", "Binh Thanh"],
+      "Da Nang": ["Da Nang", "Hai Chau", "Ngu Hanh Son"]
+    }
+  },
+  "Thailand": {
+    states: {
+      "Bangkok": ["Bangkok", "Khlong Toei", "Chatuchak"],
+      "Chiang Mai": ["Chiang Mai", "Hang Dong"],
+      "Phuket": ["Phuket", "Patong", "Kata"]
+    }
+  },
+  "Malaysia": {
+    states: {
+      "Kuala Lumpur": ["Kuala Lumpur", "Bukit Bintang", "Cheras"],
+      "Selangor": ["Shah Alam", "Petaling Jaya", "Subang"],
+      "Johor": ["Johor Bahru", "Batu Pahat", "Muar"],
+      "Penang": ["George Town", "Bayan Lepas", "Butterworth"]
+    }
+  },
+  "Singapore": {
+    states: {
+      "Singapore": ["Central Area", "Bedok", "Jurong", "Woodlands", "Tampines"]
+    }
+  },
+  "Uganda": {
+    states: {
+      "Kampala": ["Kampala", "Makindye", "Nakawa", "Kawempe"],
+      "Wakiso": ["Entebbe", "Nansana", "Kyengera"],
+      "Jinja": ["Jinja", "Njeru", "Buikwe"]
+    }
+  },
+  "Zambia": {
+    states: {
+      "Lusaka": ["Lusaka", "Kafue", "Chilanga"],
+      "Copperbelt": ["Ndola", "Kitwe", "Chingola"],
+      "Southern": ["Livingstone", "Choma", "Kalomo"]
+    }
+  },
+  "Zimbabwe": {
+    states: {
+      "Harare": ["Harare", "Chitungwiza", "Epworth"],
+      "Bulawayo": ["Bulawayo", "Nkulumane", "Makokoba"],
+      "Manicaland": ["Mutare", "Chipinge", "Nyanga"]
+    }
+  }
 };
 
-function initCountryData() {
-  const sel = document.getElementById("regCountry");
-  Object.keys(countryStateCity).forEach(c => sel.innerHTML += `<option value="${c}">${c}</option>`);
-}
+// ==============================================
+// 📄 FUNCTIONS — LOAD STATES & CITIES
+// ==============================================
 function loadStates() {
-  const c = document.getElementById("regCountry").value;
-  const s = document.getElementById("regState");
-  s.innerHTML = `<option value="">-- Select State --</option>`;
-  if (c && countryStateCity[c]) Object.keys(countryStateCity[c].states).forEach(st => s.innerHTML += `<option value="${st}">${st}</option>`);
-  document.getElementById("regCity").innerHTML = `<option value="">-- Select City --</option>`;
+  const country = document.getElementById("regCountry").value;
+  const stateSelect = document.getElementById("regState");
+  stateSelect.innerHTML = `<option value="">-- Select State / Province --</option>`;
+  document.getElementById("regCity").innerHTML = `<option value="">-- Select State First --</option>`;
+  
+  if (country && countryStateCity[country]) {
+    Object.keys(countryStateCity[country].states).forEach(state => {
+      stateSelect.innerHTML += `<option value="${state}">${state}</option>`;
+    });
+  }
 }
+
 function loadCities() {
-  const c = document.getElementById("regCountry").value;
-  const s = document.getElementById("regState").value;
-  const ci = document.getElementById("regCity");
-  ci.innerHTML = `<option value="">-- Select City --</option>`;
-  if (c && s && countryStateCity[c]?.states[s]) countryStateCity[c].states[s].forEach(city => ci.innerHTML += `<option value="${city}">${city}</option>`);
+  const country = document.getElementById("regCountry").value;
+  const state = document.getElementById("regState").value;
+  const citySelect = document.getElementById("regCity");
+  citySelect.innerHTML = `<option value="">-- Select City / Town --</option>`;
+  
+  if (country && state && countryStateCity[country]?.states[state]) {
+    countryStateCity[country].states[state].forEach(city => {
+      citySelect.innerHTML += `<option value="${city}">${city}</option>`;
+    });
+  }
 }
 
 // ==============================================
